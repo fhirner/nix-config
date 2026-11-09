@@ -28,6 +28,7 @@
       '')
       gh
       k9s
+      nodejs_24
     ];
 
     shellAliases = {
