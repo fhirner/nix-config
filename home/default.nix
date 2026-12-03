@@ -29,6 +29,7 @@
       gh
       k9s
       nodejs_24
+      ripgrep
     ];
 
     shellAliases = {
