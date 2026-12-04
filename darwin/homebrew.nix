@@ -37,6 +37,7 @@
       "podman-desktop"
       "jackielii/tap/skhd-zig"
       "waterfox"
+      "openlogi"
     ];
   };
 }
