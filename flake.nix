@@ -25,6 +25,10 @@
       url = "github:nklmilojevic/homebrew-sofka";
       flake = false;
     };
+    homebrew-orca = {
+      url = "github:stablyai/homebrew-orca";
+      flake = false;
+    };
   };
 
   outputs =
@@ -38,6 +42,21 @@
     }:
     let
       system = "aarch64-darwin";
+
+      # every `homebrew-*` input becomes a tap named "<owner>/<repo>", taken from flake.lock
+      lock = builtins.fromJSON (builtins.readFile ./flake.lock);
+      homebrewTaps = builtins.listToAttrs (
+        map (
+          name:
+          let
+            src = lock.nodes.${lock.nodes.root.inputs.${name}}.original;
+          in
+          {
+            name = "${src.owner}/${src.repo}";
+            value = inputs.${name};
+          }
+        ) (builtins.filter (nixpkgs.lib.hasPrefix "homebrew-") (builtins.attrNames inputs))
+      );
 
       # shared modules live in ./darwin and ./home, host-specific ones in ./hosts/<hostname>
       mkDarwin =
@@ -97,12 +116,7 @@
                 enable = true;
                 user = vars.user;
 
-                taps = {
-                  "homebrew/homebrew-core" = inputs.homebrew-core;
-                  "homebrew/homebrew-cask" = inputs.homebrew-cask;
-                  "jackielii/homebrew-tap" = inputs.homebrew-jackielii;
-                  "nklmilojevic/homebrew-sofka" = inputs.homebrew-sofka;
-                };
+                taps = homebrewTaps;
                 mutableTaps = false;
               };
             }

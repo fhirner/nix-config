@@ -85,6 +85,22 @@
         "type": "github"
       }
     },
+    "homebrew-orca": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796636473,
+        "narHash": "sha256-9Qjj1Je3cnjNAnrzSJynQcIYCmUirG9NT2NXKoGkwwg=",
+        "owner": "stablyai",
+        "repo": "homebrew-orca",
+        "rev": "e1603252a2b0be0a8a59951eec909031b59b91f5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "stablyai",
+        "repo": "homebrew-orca",
+        "type": "github"
+      }
+    },
     "homebrew-sofka": {
       "flake": false,
       "locked": {
@@ -161,6 +177,7 @@
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
         "homebrew-jackielii": "homebrew-jackielii",
+        "homebrew-orca": "homebrew-orca",
         "homebrew-sofka": "homebrew-sofka",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",

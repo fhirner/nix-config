@@ -38,6 +38,7 @@
       "jackielii/tap/skhd-zig"
       "waterfox"
       "openlogi"
+      "stablyai/orca/orca"
     ];
   };
 }
