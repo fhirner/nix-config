@@ -13,6 +13,7 @@ in
   home.packages = with pkgs; [
     glab
     openbao
+    kubelogin-oidc
   ];
 
   home.file.".ssh/bwi.pub".text =
